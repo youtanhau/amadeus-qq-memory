@@ -1,0 +1,21 @@
+{
+  "id": "continuous_speech",
+  "title": {"en-US": "Continuous reply speech", "zh-CN": "整段连续语音"},
+  "description": {
+    "en-US": "Reply-level speech scheduling for Main Chat and game companionship.",
+    "zh-CN": "主聊天与游戏陪伴的整段语音调度。"
+  },
+  "desktop": false,
+  "apply": "backend_restart",
+  "config": {
+    "CHAT_TTS_COMPLETE_REPLY": {
+      "type": "boolean",
+      "title": {"en-US": "Speak the complete reply", "zh-CN": "整段回复后连续播放"},
+      "description": {
+        "en-US": "Wait for the complete reply and synthesize one continuous utterance instead of splitting at sentence boundaries.",
+        "zh-CN": "等待整段回复完成，再合成为连续语音，避免按句拆分播放。"
+      },
+      "default": false
+    }
+  }
+}

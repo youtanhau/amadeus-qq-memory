@@ -1,0 +1,32 @@
+name: QQ Memory Preview
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  windows-preview:
+    runs-on: windows-2025
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12.10"
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "22.21.1"
+      - name: Install pinned uv
+        run: python -m pip install uv==0.12.8
+      - name: Install locked dependencies
+        run: uv sync --locked --extra dev --no-install-project
+      - name: Run synthetic memory cases
+        run: uv run --locked --no-sync python -X utf8 tools/run_qq_memory_alpha.py
+      - name: Run console route tests
+        working-directory: examples/qq-memory-console
+        run: node --test test_qq_backup_console.mjs test_qq_episodes_console.mjs test_qq_reflection_console.mjs
+      - name: Check console and backend together
+        run: uv run --locked --no-sync python -X utf8 -m pytest -q tests/test_qq_memory_console_preview.py

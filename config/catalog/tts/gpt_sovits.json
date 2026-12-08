@@ -1,0 +1,152 @@
+{
+  "id": "tts_embedded_v3",
+  "title": {
+    "en-US": "Embedded GPT-SoVITS model",
+    "zh-CN": "内置 GPT-SoVITS 模型"
+  },
+  "description": {
+    "en-US": "Checkpoint pair for the Amadeus low-latency runtime. The SoVITS checkpoint header selects the v1, v2, v2Pro, v2ProPlus, or v3 decoder.",
+    "zh-CN": "Amadeus 低延迟运行时使用的成对权重。SoVITS 权重文件头决定使用 v1、v2、v2Pro、v2ProPlus 或 v3 解码器。"
+  },
+  "desktop": true,
+  "config": {
+    "TTS_FOLLOW_CHARACTER": {
+      "type": "boolean",
+      "title": {
+        "en-US": "Follow the selected character's voice",
+        "zh-CN": "随角色自动切换声线"
+      },
+      "description": {
+        "en-US": "At backend startup, Kurisu, Lou and red Lou use their installed voice bindings. Other roles keep the manual profile below. Turn off to use the manual profile for every role.",
+        "zh-CN": "重启后台时，红莉栖、露和红露会使用各自绑定的已安装声线；其他角色沿用下方手动预设。关闭后所有角色都使用手动预设。"
+      },
+      "default": false
+    },
+    "TTS_VOICE_PROFILE": {
+      "type": "enum",
+      "title": {
+        "en-US": "Voice checkpoint profile",
+        "zh-CN": "声音权重预设"
+      },
+      "options": [
+        {
+          "value": "kurisu_v3",
+          "label": {
+            "en-US": "Kurisu v3",
+            "zh-CN": "红莉栖 v3"
+          }
+        },
+        {
+          "value": "kurisu_v2pro",
+          "label": {
+            "en-US": "Kurisu v2Pro · experimental",
+            "zh-CN": "红莉栖 v2Pro · 实验性"
+          }
+        },
+        {
+          "value": "lou_joint_v1",
+          "label": {
+            "en-US": "Lou · joint voice trial",
+            "zh-CN": "露 · 联合声线试验版"
+          }
+        },
+        {
+          "value": "lou_red_joint_v1",
+          "label": {
+            "en-US": "DLC Lou · joint voice trial",
+            "zh-CN": "红露 · 联合声线试验版"
+          }
+        },
+        {
+          "value": "lou_game_joint_v2",
+          "label": {
+            "en-US": "Lou · game-trained voice",
+            "zh-CN": "露 · 游戏素材联合训练版"
+          }
+        },
+        {
+          "value": "lou_red_game_joint_v2",
+          "label": {
+            "en-US": "Red Lou · game-trained voice",
+            "zh-CN": "红露 · 游戏素材联合训练版"
+          }
+        },
+        {
+          "value": "custom",
+          "label": {
+            "en-US": "Custom checkpoint pair",
+            "zh-CN": "自定义权重组合"
+          }
+        }
+      ],
+      "description": {
+        "en-US": "Manual profile, used when character voice following is off or the selected role has no binding. Lou profiles own their Japanese reference and sampling and disable the Kurisu emotion pack. Restart the backend after changing voice settings.",
+        "zh-CN": "关闭自动跟随，或角色尚未绑定声线时使用的手动预设。露的预设会同时选择权重、日语参考录音和采样参数，并停用红莉栖情绪包；更改声音设置后需重启后台。"
+      },
+      "example": "kurisu_v3",
+      "example_active": true,
+      "default": "custom"
+    },
+    "TTS_DEVICE": {
+      "type": "string",
+      "title": {
+        "en-US": "Inference device",
+        "zh-CN": "推理设备"
+      },
+      "description": {
+        "en-US": "auto/cuda, cuda:N, mps, or cpu.",
+        "zh-CN": "auto/cuda、cuda:N、mps 或 cpu。"
+      },
+      "example": "auto",
+      "example_active": true,
+      "default": ""
+    },
+    "TTS_GPT_MODEL_PATH": {
+      "type": "path",
+      "title": {
+        "en-US": "Custom GPT semantic checkpoint",
+        "zh-CN": "自定义 GPT 语义权重"
+      },
+      "description": {
+        "en-US": "Used only with the Custom checkpoint pair profile.",
+        "zh-CN": "仅在选择“自定义权重组合”预设时使用。"
+      },
+      "example_active": true,
+      "default": ""
+    },
+    "TTS_SOVITS_MODEL_PATH": {
+      "type": "path",
+      "title": {
+        "en-US": "Custom SoVITS acoustic checkpoint",
+        "zh-CN": "自定义 SoVITS 声学权重"
+      },
+      "description": {
+        "en-US": "Used only with the Custom checkpoint pair profile.",
+        "zh-CN": "仅在选择“自定义权重组合”预设时使用。"
+      },
+      "example_active": true,
+      "default": ""
+    }
+  },
+  "section": "output",
+  "voice_backend": {
+    "id": "gpt_sovits",
+    "label": {
+      "en-US": "GPT-SoVITS · Amadeus",
+      "zh-CN": "GPT-SoVITS · Amadeus"
+    },
+    "deployment": "embedded",
+    "factory": "tts.backends.gpt_sovits:GPTSoVITSBackend",
+    "probe": "tts.backends.gpt_sovits:probe",
+    "summary": "Amadeus low-latency runtime for v1, v2, v2Pro, v2ProPlus, and v3 checkpoints.",
+    "order": 0,
+    "streaming": true,
+    "reference_conditioning": true
+  },
+  "apply": "backend_restart",
+  "order": 0,
+  "ui_description": {
+    "en-US": "Choose a compatible voice profile or provide a custom GPT/SoVITS checkpoint pair.",
+    "zh-CN": "选择兼容的声音预设，或提供自定义 GPT/SoVITS 权重组合。"
+  }
+}

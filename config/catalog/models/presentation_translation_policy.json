@@ -1,0 +1,15 @@
+{
+  "id": "presentation_translation_policy",
+  "title": {"en-US": "Caption generation policy", "zh-CN": "字幕生成策略"},
+  "description": {"en-US": "Reasoning effort for the configured caption translator.", "zh-CN": "当前字幕翻译模型使用的推理档位。"},
+  "desktop": false,
+  "apply": "backend_restart",
+  "config": {
+    "AMADEUS_SUBTITLE_TRANSLATE_REASONING_EFFORT": {
+      "type": "enum",
+      "title": {"en-US": "Caption reasoning effort", "zh-CN": "字幕推理档位"},
+      "default": "low",
+      "options": ["none", "low", "medium", "high", "xhigh"]
+    }
+  }
+}
