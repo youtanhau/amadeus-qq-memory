@@ -1,0 +1,7 @@
+{
+  "name": "amadeus-qq-memory-console",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "dependencies": { "ws": "8.21.3" }
+}

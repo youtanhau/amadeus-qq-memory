@@ -1826,10 +1826,10 @@ same_reply_background only to understand the surrounding conversation.
             return {'audio': None, 'error': '角色语音未生成，文字回复已保留'}
 
 
-async def qq_reference(query: str, character_id: str) -> str:
+async def qq_reference(query: str, character_id: str, *, memory_store=None) -> str:
     from core.personal_memory import get_personal_memory
     from core.character_rag import role_character_reference
-    memory = await asyncio.to_thread(get_personal_memory().reference, character_id)
+    memory = await asyncio.to_thread((memory_store or get_personal_memory()).reference, character_id)
     knowledge = await role_character_reference(query, character_id=character_id)
     return '\n\n'.join(part for part in (memory, knowledge) if part)
 

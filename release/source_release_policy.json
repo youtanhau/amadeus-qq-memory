@@ -132,6 +132,8 @@
   ],
   "include_files": [
     "docs/qq-memory-alpha.md",
+    "docs/qq-deployment.md",
+    "Start-QQ.cmd",
     "docs/mcp_environment.md",
     "docs/backend_shutdown.md",
     "docs/configuration_convergence_plan_2026-10-10.md",
