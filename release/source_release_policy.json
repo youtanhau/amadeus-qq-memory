@@ -146,6 +146,7 @@
     "scripts/start_wallpaper.sh",
     "scripts/write_macos_wallpaper_plist.py",
     "scripts/pi_daily_acceptance.py",
+    "scripts/update_star_history.py",
     "docs/pi-rpc-provider.md",
     "docs/pi-daily-acceptance.md",
     "docs/vn-text-sources.md",
